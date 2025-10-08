@@ -1,0 +1,74 @@
+{% extends 'shop/shopindex.html' %}
+{% block body %}
+
+<body>
+  <div class="container mt-5">
+    <!-- Card for editing product -->
+    <div class="card">
+      <div class="card-header text-center">
+        <h4>Edit Product</h4>
+      </div>
+      <div class="card-body">
+        <form action="/edit_product_code" method="post" enctype="multipart/form-data" name="form2" id="form2">
+
+          <!-- Product Category -->
+          <div class="mb-3">
+            <label for="category" class="form-label">Product Category</label>
+            <select name="select" id="category" class="form-select" required>
+              {% for i in val %}
+                <option value="{{ i.id }}" {% if i.id == val1.category.id %} selected {% endif %}>{{ i.category }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <!-- Product Name -->
+          <div class="mb-3">
+            <label for="productName" class="form-label">Product Name</label>
+            <input type="text" class="form-control" name="textfield" id="productName" value="{{ val1.productname }}" required pattern="[A-Za-z ]{2,}" />
+          </div>
+
+          <!-- Product Image -->
+          <div class="mb-3">
+            <label for="productImage" class="form-label">Product Image</label>
+            <input type="file" class="form-control" name="file" id="productImage" />
+            <div class="mt-2">
+              <img src="{{ val1.PRODUCTIMAGE.url }}" alt="Product Image" width="100" height="100" />
+            </div>
+          </div>
+
+          <!-- Price -->
+          <div class="mb-3">
+            <label for="price" class="form-label">Price</label>
+            <input type="text" class="form-control" name="textfield2" id="price" value="{{ val1.PRICE }}" required />
+          </div>
+
+          <!-- Stock -->
+          <div class="mb-3">
+            <label for="stock" class="form-label">Stock</label>
+            <input type="text" class="form-control" name="textfield3" id="stock" value="{{ val1.STOCK }}" required />
+          </div>
+
+          <!-- Quantity -->
+          <div class="mb-3">
+            <label for="quantity" class="form-label">Quantity</label>
+            <input type="text" class="form-control" name="textfield4" id="quantity" value="{{ val1.QTY }}" required />
+          </div>
+
+          <!-- Unit -->
+          <div class="mb-3">
+            <label for="unit" class="form-label">Unit</label>
+            <input type="text" class="form-control" name="textfield5" id="unit" value="{{ val1.UNIT }}" required />
+          </div>
+
+          <!-- Submit Button -->
+          <div class="text-center">
+            <button type="submit" name="Submit" class="btn btn-outline-primary">Done</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+{% endblock %}

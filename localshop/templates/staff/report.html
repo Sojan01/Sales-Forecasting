@@ -1,0 +1,65 @@
+{% extends 'staff/serviceindex.html' %}
+
+{% block body %}
+<body>
+<!-- Container for the page content -->
+<div class="container my-5">
+    <h2 class="text-center mb-4">Bills Report</h2>
+
+    <!-- Form to create a new bill -->
+    <form id="form1" name="form1" method="post" action="/searchbill">
+        <!-- Button to Add New Bill -->
+        <div class="text-center mb-3">
+         Select Date  <label> <input type="date" name="d" class="form-control" required value="{{ d }}"/></label>
+        </div> <div class="text-center mb-3">
+            <input type="submit" name="Submit" value="Search" class="btn btn-outline-primary" />
+        </div>
+
+        <!-- Table for displaying bills -->
+        <table class="table table-striped table-bordered">
+            <thead class="thead-dark">
+                <tr>
+                    <th scope="col">Sl No</th>
+                    <th scope="col">Bill No</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Phone</th>
+                    <th scope="col">Amount</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in val %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ i.id }}</td>
+                    <td>{{ i.date }}</td>
+                    <td>{{ i.username }}</td>
+                    <td>{{ i.phoneno }}</td>
+                    <td>${{ i.total }}</td>
+                    <td>
+                        <!-- View and Delete actions -->
+                        <a href="/view_bill1/{{ i.id }}" class="btn btn-info btn-sm">View</a>
+
+                    </td>
+                </tr>
+                {% endfor %}
+            <tr>
+                <td colspan="5"><div align="right">Total</div> </td>
+                <td>{{ t }}</td>
+            </tr>
+            </tbody>
+        </table>
+    </form>
+</div>
+
+<!-- Confirmation script for deleting a bill -->
+<script>
+    function confirmDelete(billId) {
+        if (confirm("Are you sure you want to delete this bill?")) {
+            window.location.href = "/deletebill/" + billId;  // Redirects to delete URL
+        }
+    }
+</script>
+</body>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'shop/shopindex2.html' %}
+
+{% block body %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.5.0/Chart.min.js"></script>
+
+<body>
+{#    <canvas id="myChart" style="width:100%;max-width:600px"></canvas>#}
+<div class="container mt-5">
+  <!-- Search Form -->
+
+
+  <!-- Delivery Boy List -->
+  <div class="row">
+
+
+<canvas id="myChart" style="width:100%;max-width:600px"></canvas>
+
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+<script>
+const xValues = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const yValues = {{ v }}; // You can modify these values as needed
+
+new Chart("myChart", {
+  type: "line",
+  data: {
+    labels: xValues,
+    datasets: [{
+      fill: false,
+      lineTension: 0,
+      backgroundColor: "rgba(0,0,255,1.0)",
+      borderColor: "rgba(0,0,255,0.1)",
+      data: yValues
+    }]
+  },
+  options: {
+    title: {
+      display: true,
+      text: 'Forecast Result for {{ n }}', // Title for the chart
+      fontSize: 20
+    },
+    legend: {display: false},
+    scales: {
+      xAxes: [{
+        scaleLabel: {
+          display: true,
+          labelString: 'Months' // Label for X-axis
+        }
+      }],
+      yAxes: [{
+        ticks: {min: 0, max: 100},
+        scaleLabel: {
+          display: true,
+          labelString: 'Forecast Quantity' // Label for Y-axis
+        }
+      }]
+    }
+  }
+});
+</script>
+
+</body>
+{% endblock %}

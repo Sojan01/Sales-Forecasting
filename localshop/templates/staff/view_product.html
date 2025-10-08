@@ -1,0 +1,77 @@
+{% extends 'staff/serviceindex.html' %}
+
+{% block body %}
+    <body>
+<!-- Search form -->
+<form id="form1" name="form1" method="post" class="mb-4">
+    <div class="d-flex justify-content-center">
+        <input type="text" id="searchInput" name="product" placeholder="Search product..." class="form-control w-50">
+    </div>
+</form>
+
+<div class="row" style="margin-left: 10px; margin-right: 10px" id="productContainer">
+    {% for i in val %}
+    <div class="col-md-4 mb-4 product-card" data-name="{{ i.productname|lower }}">
+        <!-- Product Card -->
+        <div class="card" style="width: 18rem;">
+            <div class="card-body">
+                <h5 class="card-title">{{ i.productname }}</h5>
+                <p class="card-text">Price: ${{ i.PRICE }}</p>
+                <p class="card-text">Stock: {{ i.STOCK }}</p>
+                <p class="card-text">Quantity: {{ i.QTY }}</p>
+                <p class="card-text">Unit: {{ i.UNIT }}</p>
+                <!-- Action Buttons -->
+                <form method="post" action="addcartproduct">
+                    <p>
+                        <input type="hidden" name="id" value="{{ i.id }}">
+                        <input type="number" name="qty" min="1" max="{{ i.STOCK }}" required class="form-control">
+                    </p>
+                    <div align="center">
+                        <input type="submit" value="Add" class="btn btn-primary">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- JavaScript to filter products based on search input -->
+<script>
+    // Wait for the DOM to be fully loaded before executing the script
+    document.addEventListener('DOMContentLoaded', function() {
+
+        const searchInput = document.getElementById('searchInput');
+        const productContainer = document.getElementById('productContainer');
+        const productCards = productContainer.getElementsByClassName('product-card');
+
+        // Event listener for input changes
+        searchInput.addEventListener('input', function() {
+
+            const searchQuery = searchInput.value.toLowerCase(); // Get the search query and make it lowercase
+
+            // Loop through all the product cards
+            for (let i = 0; i < productCards.length; i++) {
+                const productCard = productCards[i];
+                const productName = productCard.getAttribute('data-name'); // Get the name from the data-name attribute
+
+                // If the product name includes the search query, show the card; otherwise, hide it
+                if (productName.includes(searchQuery)) {
+                    productCard.style.display = '';  // Show the card
+                } else {
+                    productCard.style.display = 'none';  // Hide the card
+                }
+            }
+        });
+    });
+</script>
+
+<!-- Optional Styling (for smooth transitions) -->
+<style>
+    .product-card {
+        transition: all 0.3s ease;
+    }
+</style>
+</body>
+{% endblock %}
+

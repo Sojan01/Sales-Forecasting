@@ -1,0 +1,20 @@
+{% extends 'admin/index.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="addcategorycode">
+  <table class="table table-striped" width="437" height="86" border="1" >
+    <tr>
+      <td width="150" height="39">Category</td>
+      <td width="271">
+        <input type="text" name="textfield" required class="form-control"/>
+      </td>
+    </tr>
+    <tr>
+      <td height="39" colspan="2"><label>
+        <center><input type="submit" name="Submit" value="Add" class="btn btn-outline-info" /></center>
+      </label></td>
+    </tr>
+  </table>
+</form>
+{% endblock %}

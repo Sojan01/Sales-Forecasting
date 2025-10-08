@@ -1,0 +1,31 @@
+{% extends 'admin/index.html' %}
+{% block body %}
+<center>
+    <form id="form1" name="form1" method="post" action="manage_product_category_search" class="mb-4">
+        <div class="form-group">
+            <label for="textfield">Search Category</label>
+            <input type="text" name="textfield" value="{{ c }}" required class="form-control" id="textfield" />
+        </div>
+        <button type="submit" name="Submit" class="btn btn-outline-primary">Search</button>
+    </form>
+
+    <div class="row">
+        {% for i in val %}
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">{{ i.category }}</h5>
+                    </div>
+                    <div class="card-body">
+                        <a href="deletecategory/{{ i.id }}" class="btn btn-outline-danger">Delete</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="mt-4">
+        <a href="add_category" class="btn btn-outline-info">ADD NEW</a>
+    </div>
+</center>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'shop/shopindex.html' %}
+{% block body %}
+<body>
+  <div class="container mt-5">
+    <!-- Form Card -->
+    <div class="card">
+      <div class="card-header text-center">
+        <h4>Add New Product</h4>
+      </div>
+      <div class="card-body">
+        <form action="product_code" method="post" enctype="multipart/form-data" name="form2" id="form2" class="form-control">
+          <div class="mb-12">
+            <label for="category" class="form-label">Product Category</label>
+            <select name="select" id="category" class="form-control" required >
+              <option value="">Select</option>
+              {% for i in val %}
+                <option value="{{ i.id }}">{{ i.category }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="productName" class="form-label">Product Name</label>
+            <input type="text" class="form-control" name="textfield" id="productName" required pattern="[A-Z a-z]{2,}" />
+          </div>
+
+          <div class="mb-3">
+            <label for="productImage" class="form-label">Product Image</label>
+            <input type="file" class="form-control" name="file" id="productImage" required />
+          </div>
+
+          <div class="mb-3">
+            <label for="price" class="form-label">Price</label>
+            <input type="text" class="form-control" name="textfield2" id="price" required />
+          </div>
+
+          <div class="mb-3">
+            <label for="stock" class="form-label">Stock</label>
+            <input type="text" class="form-control" name="textfield3" id="stock" required />
+          </div>
+
+          <div class="mb-3">
+            <label for="quantity" class="form-label">Quantity</label>
+            <input type="text" class="form-control" name="textfield4" id="quantity" required />
+          </div>
+
+          <div class="mb-3">
+            <label for="unit" class="form-label">Unit</label>
+            <input type="text" class="form-control" name="textfield5" id="unit" required />
+          </div>
+
+          <div class="text-center">
+            <button type="submit" name="Submit" class="btn btn-outline-primary">Add Product</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+{% endblock %}

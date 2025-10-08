@@ -1,0 +1,41 @@
+{% extends 'shop/shopindex.html' %}
+{% block body %}
+<div class="container mt-5">
+  <!-- Search Form -->
+  <div class="mb-4">
+    <form id="form1" name="form1" method="post" action="">
+      <div class="input-group">
+        <input type="text" name="textfield" class="form-control" required />
+        <button type="submit" name="Submit2" class="btn btn-outline-primary">Search</button>&nbsp;
+    <a href="add_delivery_boy" class="btn btn-outline-info">ADD NEW</a>
+      </div>
+    </form>
+  </div>
+
+  <!-- Delivery Boy List -->
+  <div class="row">
+    {% for i in val %}
+    <div class="col-md-4 mb-4">
+      <!-- Card for each delivery boy -->
+      <div class="card">
+        <div class="card-header text-center">
+          <h5 class="card-title">{{ i.name }}</h5>
+        </div>
+        <div class="card-body">
+          <p><strong>Age:</strong> {{ i.age }}</p>
+          <p><strong>Gender:</strong> {{ i.gender }}</p>
+          <p><strong>Address:</strong> {{ i.address }}</p>
+          <p><strong>Phone:</strong> {{ i.phone }}</p>
+          <p><strong>Email:</strong> {{ i.email }}</p>
+        </div>
+        <div class="card-footer text-center">
+          <a href="editdeliveryboy/{{ i.id }}" class="btn btn-outline-info btn-sm">Edit</a>
+          <a href="delete_deliveryboy/{{ i.id }}" class="btn btn-outline-danger btn-sm">Delete</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}

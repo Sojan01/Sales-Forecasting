@@ -1,0 +1,51 @@
+{% extends 'admin/index.html' %}
+{% block body %}
+<center>
+    <form id="form1" name="form1" method="post" action="/search_shop">
+        <div class="form-group">
+            <table class="table"><tr><td>
+                <label for="shop"></label></td><td>
+            <input type="text" name="shop" value="{{ nm }}" required class="form-control" id="shop" placeholder="Search By Shop Name">
+       </td><td>
+        <button type="submit" name="Submit" class="btn btn-primary">Search</button>
+        </td></tr></table> </div>
+    </form>
+
+    <div class="row mt-4">
+        {% if kk == "NOT FOUND" %}
+            <div class="col-12">
+                <div class="alert alert-warning" role="alert">
+                    <b>Not found</b>
+                </div>
+            </div>
+        {% else %}
+            {% for i in kk %}
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title">{{ i.shopname }}</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Place:</strong> {{ i.place }}</p>
+                            <p><strong>Owner Name:</strong> {{ i.ownername }}</p>
+                            <p><strong>Phone:</strong> {{ i.phone }}</p>
+                            <p><strong>Email:</strong> {{ i.email }}</p>
+                            <p><strong>License No:</strong> {{ i.latitude }}</p>
+                            <p><strong>GST No:</strong> {{ i.longitude }}</p>
+
+                            {% if i.LOGIN.type == 'pending' %}
+                                <a href="acceptshop/{{ i.LOGIN.id }}" class="btn btn-outline-success">Accept</a>
+                                <a href="rejectshop/{{ i.LOGIN.id }}" class="btn btn-outline-danger ml-2">Reject</a>
+                            {% elif i.LOGIN.type == 'reject' %}
+                                <button class="btn btn-outline-secondary" disabled>Rejected</button>
+                            {% else %}
+                                <button class="btn btn-outline-secondary" disabled>Accepted</button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+</center>
+{% endblock %}
